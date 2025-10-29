@@ -91,7 +91,17 @@ module.exports = () => {
       });
     });
 
-  store.app.use(cors());
+  // --- NEW CORS CONFIGURATION ---
+  // Define the allowed origins
+  const corsOptions = {
+    origin: 'https://cosmic-chaja-c5cd12.netlify.app',
+    optionsSuccessStatus: 200 // For legacy browser support
+  };
+
+  // Use the new options
+  store.app.use(cors(corsOptions));
+  // --- END OF NEW CONFIGURATION ---
+
   store.app.use(formidableMiddleware());
   store.app.use(passport.initialize());
   passport.use(
